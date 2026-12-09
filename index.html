@@ -2,7 +2,7 @@
 <html lang="zh-Hans">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#fff6e5">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="feeding-demo.css">
@@ -13,26 +13,26 @@
     <h1 class="sr-only">狗狗的小餐厅</h1>
     <div class="stage" id="demo-stage" data-mood="loading">
       <canvas role="img" aria-label="金毛狗狗和它的食盆" tabindex="0" hidden></canvas>
+      <div id="dusk-veil" aria-hidden="true"></div>
       <p class="sr-only" id="dog-message" role="status">狗狗马上就来…</p>
       <span id="bowl-target" aria-hidden="true" hidden></span>
       <span class="scene-status" aria-hidden="true"></span>
       <span id="meal-hearts" aria-hidden="true" hidden>♥</span>
+      <div id="sleep-zzz" aria-hidden="true" hidden>
+        <span>z</span><span>Z</span><span>z</span>
+      </div>
       <div id="dog-picker" role="group" aria-label="选择狗狗" hidden>
         <button type="button" data-breed="retriever" aria-label="金毛" aria-pressed="true"></button>
         <button type="button" data-breed="black" aria-label="黑金毛" aria-pressed="false"></button>
         <button type="button" data-breed="shiba" aria-label="柴犬" aria-pressed="false"></button>
       </div>
-      <details id="view-controls" hidden>
-        <summary aria-label="设置"><span aria-hidden="true">⚙</span></summary>
-        <div class="view-actions">
-          <button type="button" id="toggle-sound" aria-label="静音进食音效"><span aria-hidden="true">♪</span></button>
-          <button type="button" id="reset-view" aria-label="转回初始视角" hidden>↶</button>
-          <p>真狗狗吃什么，先问问大人。</p>
-          <p><a href="https://makeit3d.app/m/FoPm8hleRtWY">金毛 · MakeIt3D</a>（<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>）</p>
-          <p><a href="https://sketchfab.com/3d-models/8e613ab54ccb486c80a5042e8ff7424c">柴犬 · TdoubleU8</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，已调整材质并添加骨骼动画）</p>
-          <p><a href="https://polyhaven.com/a/lebombo">客厅 · Greg Zaal</a> · <a href="https://polyhaven.com/a/wood_floor">地板 · Dimitrios Savva</a>（CC0）</p>
-        </div>
-      </details>
+      <button type="button" id="parent-gate-trigger" aria-label="家长设置（长按 2.5 秒打开）" hidden>
+        <svg class="hold-ring" viewBox="0 0 44 44" aria-hidden="true">
+          <circle class="hold-ring-track" cx="22" cy="22" r="19"></circle>
+          <circle class="hold-ring-progress" cx="22" cy="22" r="19"></circle>
+        </svg>
+        <span class="gate-icon" aria-hidden="true">⚙</span>
+      </button>
     </div>
     <div class="feeding-tray">
       <div class="food-grid" id="food-menu" role="group" aria-label="选一样食物喂狗狗"></div>
@@ -41,6 +41,38 @@
       <span class="tap-cue" aria-hidden="true">👆</span>
     </template>
   </main>
+
+  <div id="parent-modal" class="parent-modal" role="dialog" aria-modal="true" aria-labelledby="parent-modal-title" hidden>
+    <div class="parent-card">
+      <div class="parent-head">
+        <h2 id="parent-modal-title">家长设置</h2>
+        <button type="button" id="parent-close" aria-label="关闭家长设置">✕</button>
+      </div>
+      <section class="parent-section">
+        <h3>晚安定时（到点狗狗挥手睡觉）</h3>
+        <p id="parent-timer-status" class="parent-status"></p>
+        <div id="timer-presets" class="preset-grid"></div>
+        <div class="parent-primary-actions">
+          <button type="button" id="parent-wake-dog" class="action-btn primary" hidden>☀️ 叫醒狗狗（开始新一轮）</button>
+          <button type="button" id="parent-demo-goodbye" class="action-btn">🌙 立即演示晚安告别</button>
+        </div>
+      </section>
+      <section class="parent-section">
+        <h3>声音与视角</h3>
+        <div class="parent-row">
+          <button type="button" id="toggle-sound" class="action-btn" aria-pressed="false">🔊 音效开启</button>
+          <button type="button" id="reset-view" class="action-btn" hidden>↶ 转回初始视角</button>
+        </div>
+      </section>
+      <section class="parent-section parent-credits">
+        <p>真狗狗吃什么，先问问大人。</p>
+        <p><a href="https://makeit3d.app/m/FoPm8hleRtWY" target="_blank" rel="noopener">金毛 · MakeIt3D</a>（<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>）</p>
+        <p><a href="https://sketchfab.com/3d-models/8e613ab54ccb486c80a5042e8ff7424c" target="_blank" rel="noopener">柴犬 · TdoubleU8</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>，已调整材质并添加骨骼动画）</p>
+        <p><a href="https://polyhaven.com/a/lebombo" target="_blank" rel="noopener">客厅 · Greg Zaal</a> · <a href="https://polyhaven.com/a/wood_floor" target="_blank" rel="noopener">地板 · Dimitrios Savva</a>（CC0）</p>
+      </section>
+    </div>
+  </div>
+
   <script defer src="feeding-game.js"></script>
 </body>
 </html>
