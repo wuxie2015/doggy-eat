@@ -1,0 +1,18 @@
+{
+  "name": "狗狗的小餐厅",
+  "short_name": "狗狗小餐厅",
+  "description": "面向 1.5–4 岁幼儿的低刺激 3D 喂狗与照顾互动玩具",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff6e5",
+  "theme_color": "#fff6e5",
+  "icons": [
+    {
+      "src": "./assets/dog-retriever.webp",
+      "sizes": "256x256",
+      "type": "image/webp"
+    }
+  ]
+}

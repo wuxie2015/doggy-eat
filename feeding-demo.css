@@ -178,6 +178,69 @@ canvas:focus-visible { outline-offset: -5px; border-radius: inherit; }
   pointer-events: none;
 }
 
+/* Pure-icon toddler care toolbar (Water / Towel / Comb) */
+#care-bar {
+  position: absolute;
+  left: 8px;
+  bottom: 10px;
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 20px;
+  background: rgba(255, 250, 240, .92);
+  box-shadow: 0 2px 8px rgba(50, 35, 18, .22);
+  transition: opacity .35s ease;
+}
+[data-mood="sleeping"] #care-bar,
+[data-mood="goodbye"] #care-bar {
+  opacity: .36;
+}
+.care-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  background: #f5ede0;
+  touch-action: none;
+  user-select: none;
+  transition: transform .12s ease, opacity .2s ease, box-shadow .2s ease;
+}
+.care-btn svg {
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+}
+.care-btn:active:not(:disabled) { transform: scale(.92); }
+.care-btn:disabled { opacity: .48; }
+.care-btn.dragging { opacity: .55; }
+.care-btn.needs-care {
+  border-color: #d9946b;
+  background: #fff3df;
+  animation: care-pulse 1.5s ease-in-out infinite;
+}
+@keyframes care-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 148, 107, .42); }
+  50% { box-shadow: 0 0 0 6px rgba(217, 148, 107, 0); }
+}
+.care-ghost {
+  position: fixed;
+  z-index: 6;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 250, 240, .92);
+  box-shadow: 0 4px 14px rgba(50, 35, 18, .26);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.care-ghost svg { width: 40px; height: 40px; }
+
 /* Toddler-proof Parent Gate button (subtle, 2.5s continuous press) */
 #parent-gate-trigger {
   position: absolute;
@@ -436,5 +499,5 @@ canvas:focus-visible { outline-offset: -5px; border-radius: inherit; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  #meal-hearts, .tap-cue, .scene-status, #sleep-zzz span { animation: none !important; }
+  #meal-hearts, .tap-cue, .scene-status, #sleep-zzz span, .care-btn.needs-care { animation: none !important; }
 }
